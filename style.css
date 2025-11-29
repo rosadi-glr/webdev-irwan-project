@@ -1,0 +1,260 @@
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+    color: #F0F0F0;
+    background-color: #0F0F28;
+    line-height: 1.6;
+    font-size: 1em;
+    padding: 20px;
+    transition: background-color 0.5s ease;
+}
+
+.scrolled-bg {
+    background-color: #0000ff !important; 
+}
+
+h1, h2, h3, h4 {
+    color: #00F0FF;
+    line-height: 1.2;
+    margin-bottom: 0.5em;
+}
+
+p{
+    margin-bottom: 1em;
+    color: #ffffff;
+    font-size: 1rem;
+}
+
+header {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    transition: background-color 0.3s ease;
+}
+
+header h1 {
+    background-color: #1A1A3B;
+    border: 1px solid #FF7F00;
+    padding: 16px;
+    margin-bottom: 20px;
+    border-radius: 8px;
+    color: #F0F0F0;
+    width: 100%;
+}
+
+header:hover {
+    background-color: #FF7F00;
+    border-radius: 8px;
+}
+header:hover h1 {
+    background-color: #0F0F28;
+    color: #FF7F00;
+}
+header:hover p {
+    color: #0F0F28;
+}
+
+h2 {
+    text-align: center;
+}
+
+nav {
+    background-color: #00F0FF;
+    padding: 10px 0;
+    border-radius: 8px;
+    margin-bottom: 20px;
+    transition: font-size 0.3s ease;
+}
+
+nav ul {
+    list-style: none;
+    display: flex;
+    justify-content: center;
+    padding: 0;
+    margin: 0;
+}
+
+nav ul li {
+    margin: 0 15px;
+}
+
+nav a {
+    text-decoration: none;
+    color: #0F0F28;
+    font-weight: bold;
+    padding: 8px 15px;
+    border-radius: 5px;
+    transition: background-color 0.3s, color 0.3s;
+}
+
+nav a:hover {
+    background-color: #FF7F00;
+    color: #F0F0F0;
+}
+
+.is-active {
+    background-color: #FF7F00;
+    color: #F0F0F0;
+}
+
+.main-content {
+    display: grid;
+    grid-template-areas: 
+        "artikel-utama artikel-utama sidebar-kiri sidebar-kanan";
+    gap: 20px;
+}
+
+.article-utama:nth-child(1) {
+    grid-area: artikel-utama;
+}
+.sidebar-kiri {
+    grid-area: sidebar-kiri;
+}
+.sidebar-kanan {
+    grid-area: sidebar-kanan;
+}
+
+article {
+    background-color: #1A1A3B;
+    border: 1px solid #2A2A4C;
+    padding: 16px;
+    margin-bottom: 20px;
+    border-radius: 8px;
+    color: #F0F0F0;
+}
+
+article header h2 {
+    color: #FF7F00;
+    text-align: left;
+}
+article figure {
+    margin: 1em 0;
+    text-align: center;
+}
+
+article img {
+    max-width: 100%;
+    height: auto;
+    border-radius: 8px;
+}
+
+article footer {
+    margin-top: 15px;
+    padding: 0;
+    background-color: transparent;
+    border: none;
+    color: #A0A0A0;
+    font-weight: normal;
+    justify-content: center;
+    align-items: center; 
+}
+article footer a {
+    color: #00F0FF;
+    text-decoration: none;
+}
+article footer a:hover {
+    text-decoration: underline;
+}
+
+aside, section.sidebar-kanan {
+    background-color: #1A1A3B;
+    border: 1px solid #00F0FF;
+    padding: 15px;
+    border-radius: 8px;
+    color: #F0F0F0;
+}
+
+aside ul, section.sidebar-kanan ul {
+    list-style: none;
+    padding: 0;
+}
+aside li, section.sidebar-kanan li {
+    margin-bottom: 8px;
+}
+aside a, section.sidebar-kanan a {
+    color: #FF7F00;
+    text-decoration: none;
+    transition: color 0.2s;
+}
+aside a:hover, section.sidebar-kanan a:hover {
+    color: #00F0FF;
+}
+
+.gallery {
+    margin-top: 30px;
+    padding: 20px;
+    background-color: #1A1A3B;
+    border-radius: 8px;
+}
+.gallery h2 {
+    color: #FF7F00;
+    margin-bottom: 20px;
+}
+ 
+.grid-container {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr); 
+    gap: 15px;
+}
+
+.grid-container .item {
+    background-color: #2A2A4C; 
+    border: 1px solid #00F0FF; 
+    padding: 30px;
+    border-radius: 8px;
+    box-shadow: 0 0 5px rgba(0, 0, 0, 0.1);
+    text-align: center;
+    color: #F0F0F0;
+    transition: transform 0.3s, box-shadow 0.3s, background-color 0.3s;
+}
+
+.grid-container .item:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 20px rgba(0, 240, 255, 0.2);
+    background-color: #3A3A5C;
+}
+
+footer {
+    margin-top: 30px;
+    display: flex; 
+    justify-content: center;
+    align-items: center; 
+    background-color: #FF7F00;
+    border: 1px solid #FF7F00;
+    padding: 16px;
+    margin-bottom: 20px;
+    border-radius: 8px;
+    color: #0F0F28; 
+    font-weight: bold;
+}
+
+@media (max-width: 1024px) {
+    .main-content {
+        grid-template-areas: 
+            "artikel-utama artikel-utama"
+            "sidebar-kiri sidebar-kanan";
+        grid-template-columns: 1fr 1fr;
+    }
+    .grid-container {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 768px) {
+    .main-content {
+        grid-template-areas: 
+            "artikel-utama"
+            "sidebar-kiri"
+            "sidebar-kanan";
+        grid-template-columns: 1fr;
+    }
+    .grid-container {
+        grid-template-columns: 1fr;
+    }
+}
